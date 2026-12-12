@@ -42,7 +42,7 @@ REPORT_FILE="reports/system_reports_$(date +%Y%m%d_%H%M%S).txt"
 	echo
 
 	echo "8.TOP PROCESSES BY OPRATING SYSTEM"
-	ps aux --sort=%mem | tail -n 6
+	ps aux --sort=-%mem | head -n 6
 	echo
 
 	echo "9.ERROR FROM APPLICATION LOG"
@@ -62,7 +62,7 @@ REPORT_FILE="reports/system_reports_$(date +%Y%m%d_%H%M%S).txt"
 	echo "======================================================"
 } > "$REPORT_FILE" 2>&1
 
-echo "system generated sussfully"
+echo "system report generated successfully"
 echo "report location :$REPORT_FILE"
 
 
